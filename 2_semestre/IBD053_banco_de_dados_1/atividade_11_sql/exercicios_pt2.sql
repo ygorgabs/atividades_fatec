@@ -80,4 +80,55 @@ limit 3;
 
 -- ex 10
 
+select mat.DescMatPrima as 'Material', min(req.DtReq)'1ª requisição', max(req.dtReq) as 'Última requisição'
+from Requisicao as req 
+inner join Item_Requisicao as item on req.NumReq = item.NumReq 
+inner join Material as mat on item.CdMat = mat.CdMat 
+where mat.DescMatPrima like 'Enxofre'
+group by mat.DescMatPrima;
+
+-- ex 11
+
+select mat.DescMatPrima as 'Material', item.QtdReq as 'Qtd requisitada', req.NumReq as 'Número da Requisição', req.DtReq 'Data da requisição' 
+from Requisicao as req 
+inner join Item_Requisicao as item on req.NumReq = item.NumReq 
+inner join Material as mat on item.CdMat = mat.CdMat 
+where mat.DescMatPrima like 'Enxofre';
+
+-- ex 12
+
+select mat.DescMatPrima as 'Material', req.DtReq 'Data da requisição' 
+from Requisicao as req 
+inner join Item_Requisicao as item on req.NumReq = item.NumReq 
+inner join Material as mat on item.CdMat = mat.CdMat 
+where req.DtReq between '2002-06-01' and '2002-06-02';
+
+-- ex 13 
+
+select sec.Secao as 'Seção', req.NumReq as 'Número da Requisição', mat.DescMatPrima as 'Material', item.QtdReq as 'Qtd requisitada'
+from Requisicao as req 
+inner join Secao as sec on req.Secao = sec.Secao 
+inner join Item_Requisicao as item on req.NumReq = item.NumReq 
+inner join Material as mat on item.CdMat = mat.CdMat 
+where sec.Secao = 20 AND sec.CCusto = '10A';
+
+-- ex 14
+
+select distinct almox.Almoxarife, cc.CCusto as 'Código do centro de custo', cc.NomeCC 'Nome do centro de custo'
+from Requisicao as req 
+inner join Almoxarife as almox on req.NAlmox = almox.NAlmox 
+inner join Secao as sec on req.Secao = sec.Secao 
+inner join CentroCusto as cc on sec.CCusto = cc.CCusto 
+where almox.Almoxarife in ('João da Silva','João Antônio');
+
+-- ex 15
+
+select cc.CCusto, cc.NomeCC, s.Secao, s.NomeSecao , r.NumReq, r.DtReq, m.CdMat, m.DescMatPrima, ir.QtdReq, ir.VlrUnit, ir.QtdReq*ir.VlrUnit as 'Vlr',a.NAlmox ,a.Almoxarife 
+from Item_Requisicao as ir
+inner join Material as m on ir.CdMat = m.CdMat 
+inner join Requisicao as r on ir.NumReq = r.NumReq 
+inner join Almoxarife as a on r.NAlmox = a.NAlmox 
+inner join Secao as s on r.Secao = s.Secao 
+inner join CentroCusto as cc on s.CCusto = cc.CCusto 
+order by r.DtReq desc;
 
